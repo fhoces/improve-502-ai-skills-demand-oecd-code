@@ -1,0 +1,38 @@
+Checks on made-up postings (test/make_fake.py, seed 502). Never real data.
+== Default settings
+run: top occupation: Made-up occupation 01 (11-1000.90), standardized relevance 1.752; 40 occupations, 8746 postings
+PASSED	count other_year: code vs independent	4236 vs 4236
+PASSED	count blank_occupation: code vs independent	257 vs 257
+PASSED	count duplicate_job_id: code vs independent	93 vs 93
+PASSED	count postings_kept: code vs independent	8746 vs 8746
+PASSED	count postings_with_skills: code vs independent	8746 vs 8746
+PASSED	count skill_tokens_kept: code vs independent	73071 vs 73071
+PASSED	cosine: code vs independent numpy, largest gap	4.36e-07 vs tolerance 1e-5
+PASSED	standardized value: code vs independent, largest gap	1.10e-06 vs tolerance 1e-5
+PASSED	standardized values over all occupations: mean, sd	0.0000, 1.0000 vs 0, 1
+PASSED	cosines within [-1, 1]	0.164 to 0.531
+PASSED	ranks follow the standardized value	descending
+REPORT	planted top occupation: its rank (reported, no pass or fail)	rank 1; first 11-1000.90
+PASSED	Spearman of relevance and planted affinity, all occupations	0.875 vs at least 0.8
+PASSED	similarity unchanged when a vector is doubled	(vectors of unequal length)
+== Repeat run in a new folder: identical files
+PASSED	repeat run gives identical output files	3 files
+== Alternative readings (must run; results reported, no target)
+RAN	alternative doc_unit occupation	top 13-1100.90 at 1.443; Spearman with planted affinity 0.893
+RAN	alternative window 5	top 11-1000.90 at 1.655; Spearman with planted affinity 0.833
+RAN	alternative occupation_column SOC	top 11-1000 at 1.874; 14 groups (each made-up SOC mixes high and low affinity)
+RAN	alternative vector_size 300, epochs 20	top 11-1000.90 at 1.742; Spearman with planted affinity 0.862
+RAN	alternative standardize_over within_occupation	top 18-1070.90 at 0.469; Spearman with planted affinity 0.890
+RAN	alternative standardize_over matrix	top 11-1000.90 at 0.459; Spearman with planted affinity 0.875
+== Planted errors (each must make at least one check fail)
+CAUGHT	wrong year (2018)	count other_year: code vs independent; count blank_occupation: code vs independent; count duplicate_job_id: code vs independent; count postings_kept: code vs independent; count postings_with_skills: code vs independent; count skill_tokens_kept: code vs independent; Spearman of relevance and planted affinity, all occupations
+CAUGHT	wrong merge key (main file JobID)	count postings_with_skills: code vs independent; count skill_tokens_kept: code vs independent; Spearman of relevance and planted affinity, all occupations
+CAUGHT	wrong occupation key (SOC)	count blank_occupation: code vs independent; count duplicate_job_id: code vs independent; count postings_kept: code vs independent; count postings_with_skills: code vs independent; count skill_tokens_kept: code vs independent; Spearman of relevance and planted affinity, all occupations
+CAUGHT	standardized over the top 20 only	standardized value: code vs independent, largest gap; standardized values over all occupations: mean, sd
+CAUGHT	dot product, not cosine	cosine: code vs independent numpy, largest gap; standardized value: code vs independent, largest gap; cosines within [-1, 1]
+CAUGHT	baseline keywords dropped (a wrong filter)	count postings_with_skills: code vs independent; count skill_tokens_kept: code vs independent; Spearman of relevance and planted affinity, all occupations
+== An occupation longer than 10,000 tokens is kept whole (gensim reads 10,000 tokens of a document)
+PASSED	doc_unit occupation keeps every token in pieces of 10,000	25000 tokens in 3 pieces vs 25000
+== Clear stop when an input is missing
+PASSED	empty inputs folder stops with a clear message	STOP: missing input: main postings files (no file matches Main_*.txt in <empty folder>)
+== ALL PASSED

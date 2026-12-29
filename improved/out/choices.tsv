@@ -1,0 +1,18 @@
+switch	default	alternatives	place in the paper	why the default
+occupation_column	BGTOcc (vendor occupation)	SOC	page 22 (text: SOC 6-digit); Figure 1, page 24 (labels)	the 20 labels of Figure 1 are the vendor's occupation titles, not SOC titles
+year	2019	any year	Figure 1 title, page 24	stated
+main_key, skills_key	BGTJobId, BGTJobId	JobID (planted error only)	page 22 ("a unique job identifier")	the vendor's key between the main and skills files
+dedupe_job_id	true	false	page 22 (vendor de-duplication)	guard; counts the drops
+files and columns	Main_YYYY-MM.txt, Skills_YYYY-MM.txt, vendor column names	any, in settings	not stated	the vendor's usual delivery
+skill_category_filter	none (all keywords pooled)	a column and the values to keep	page 23 (knowledge, tools, abilities pooled)	stated
+token	one token per skill keyword	none coded	Table 1, page 55 (multiword keywords as single items)	vendor keywords are harmonised units
+doc_unit	posting (tagged with its occupation)	occupation (one document per occupation, cut into pieces of 10,000 tokens that share the tag, because gensim reads at most 10,000 tokens of a document)	Box 2 footnote 9, page 22; Appendix, page 54	not stated; one document per posting keeps the posting as the context; on made-up files the other reading changes the first occupation
+dm, dbow_words	0 (PV-DBOW), 1 (skip-gram word vectors trained in the same space)	none	Appendix and footnote 16, page 54	PV-DBOW is stated; a cosine between a skill and an occupation needs one space
+window	whole posting (longest posting)	an integer, such as 5	Appendix, page 54 ("the other skills mentioned in the job posting")	the order of skills in a posting carries no meaning
+vector_size, epochs, min_count, negative, sample, alpha	100, 10, 5, 5, 0.001, 0.025	any	not printed	gensim 4.3 defaults
+seed, workers, PYTHONHASHSEED	1, 1, 0	any	not printed	a run that repeats exactly
+min_postings_per_occupation	1 (no floor)	any	not printed	nothing printed
+similarity	cosine	dot (planted error only)	Appendix formula, page 54	stated
+standardize_over, sd_ddof	all occupations, 0	matrix (every skill with every occupation: same order, other values); within_occupation (each occupation over all skills: can change the order); top_n (planted error only); sd_ddof 1	note of Figure 1, page 24	the note does not say over which set; all plotted bars are 2.2 to 4.4, impossible if only the 20 plotted values were standardized; "all occupations" is the plainest reading of a score of AI across occupations
+ai_keyword	Artificial Intelligence	any keyword	page 23; Figure 1 title	stated
+top_n	20	any	Figure 1 title	stated

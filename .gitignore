@@ -1,0 +1,12 @@
+__pycache__/
+*.pdf
+*.zip
+*.png
+.DS_Store
+improved/log/fig1_p25.png
+improved/log/crossref.json
+improved/test/fake/
+improved/test/fake_out/
+improved/test/fake_truth.tsv
+improved/inputs/*
+!improved/inputs/SOURCES.tsv
