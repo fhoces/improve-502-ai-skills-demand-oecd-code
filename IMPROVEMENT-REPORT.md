@@ -5,8 +5,8 @@
 | Study | Six questions about the demand for artificial intelligence skills in labour markets |
 | Authors | Fabio Manca, 2023 (OECD Social, Employment and Migration Working Papers No. 286) |
 | Version used | The OECD working paper of February 2023, https://doi.org/10.1787/ac1bebf0-en |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.32 dollars at API list prices: 2.36 for the searches, the code and its checks and 2.96 for the second check and this repository |
